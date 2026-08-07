@@ -7,9 +7,7 @@ import com.agata.routinecare.entity.User;
 import com.agata.routinecare.exception.ResourceNotFoundException;
 import com.agata.routinecare.repository.MedicationRepository;
 import com.agata.routinecare.repository.UserRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -47,7 +45,7 @@ public class UserService {
 
     public User updateUser(Long id,UpdateUserDTO requestData) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         if (requestData.getName() != null) {
             user.setName(requestData.getName());
@@ -61,7 +59,7 @@ public class UserService {
 
     public void deleteUser(Long id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         userRepository.delete(user);
     }

@@ -19,6 +19,7 @@ O objetivo do projeto é auxiliar usuários no acompanhamento da rotina de autoc
 - PostgreSQL
 - Maven
 - Postman para testes
+- Swagger para testes em navegador
 
 ## Funcionalidades
 

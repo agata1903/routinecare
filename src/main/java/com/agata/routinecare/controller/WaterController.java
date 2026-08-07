@@ -39,4 +39,10 @@ public class WaterController {
     public WaterIntake updateIntake(@PathVariable("id") Long id, @Valid @RequestBody UpdateWaterDTO dataChanges) {
         return waterService.updateIntake(id, dataChanges);
     }
+
+    @Operation(summary = "Delete an intake record")
+    @DeleteMapping("/{id}")
+    public void removeIntake(@PathVariable("id") Long id) {
+        waterService.removeIntake(id);
+    }
 }

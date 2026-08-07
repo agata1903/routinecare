@@ -4,11 +4,10 @@ import com.agata.routinecare.dto.MedicationDTO;
 import com.agata.routinecare.dto.UpdateMedDTO;
 import com.agata.routinecare.entity.Medication;
 import com.agata.routinecare.entity.User;
+import com.agata.routinecare.exception.ResourceNotFoundException;
 import com.agata.routinecare.repository.MedicationRepository;
 import com.agata.routinecare.repository.UserRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -25,7 +24,7 @@ public class MedicationService {
 
     public Medication registerMedication(MedicationDTO request) {
         User user = userRepository.findById(request.getUserId())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Id not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Id not found"));
 
         Medication medication = new Medication();
         medication.setName(request.getName());
@@ -42,12 +41,12 @@ public class MedicationService {
 
     public Medication getMedicationById(Long id) {
         return medicationRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Medication not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Medication not found"));
     }
 
     public Medication updateMedication(Long id, UpdateMedDTO update) {
         Medication medication = medicationRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Medication not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Medication not found"));
 
         if (update.getName() != null) {
             medication.setName(update.getName());
@@ -65,7 +64,7 @@ public class MedicationService {
 
     public void removeMedication(Long id) {
         Medication medication = medicationRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Medication not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Medication not found"));
 
         medicationRepository.delete(medication);
     }
