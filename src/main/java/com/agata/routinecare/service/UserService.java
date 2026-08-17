@@ -26,6 +26,7 @@ public class UserService {
         User user = new User();
         user.setName(request.getName());
         user.setEmail(request.getEmail());
+        user.setPassword(request.getPassword());
 
         return userRepository.save(user);
     }
@@ -52,6 +53,9 @@ public class UserService {
         }
         if (requestData.getEmail() != null) {
             user.setEmail(requestData.getEmail());
+        }
+        if (requestData.getPassword() != null) {
+            user.setPassword(requestData.getPassword());
         }
 
         return userRepository.save(user);
