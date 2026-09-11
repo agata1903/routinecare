@@ -3,6 +3,7 @@ package com.agata.routinecare.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
+import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
@@ -18,24 +19,37 @@ public class MedicationRecord {
     private Medication medication;
 
     @NotNull
+    private LocalDate takenDate;
+
+    @NotNull
     private LocalTime takenAt;
 
     public MedicationRecord() {
     }
 
-    public MedicationRecord(Long id, Medication medication, LocalTime takenAt) {
+    public MedicationRecord(Long id, Medication medication, LocalDate takenDate, LocalTime takenAt) {
         this.id = id;
         this.medication = medication;
+        this.takenDate = takenDate;
         this.takenAt = takenAt;
     }
 
-    public MedicationRecord(Medication medication, LocalTime takenAt) {
+    public MedicationRecord(Medication medication, LocalDate takenDate, LocalTime takenAt) {
         this.medication = medication;
+        this.takenDate = takenDate;
         this.takenAt = takenAt;
     }
 
     public Long getId() {
         return id;
+    }
+
+    public LocalDate getTakenDate() {
+        return takenDate;
+    }
+
+    public void setTakenDate(LocalDate takenDate) {
+        this.takenDate = takenDate;
     }
 
     public LocalTime getTakenAt() {
