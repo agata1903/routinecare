@@ -23,7 +23,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf ->
                 csrf.disable()).authorizeHttpRequests(auth ->
-                auth.requestMatchers("/swagger-ui/**", "/v3/api-docs/**").
+                auth.requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/users", "/medications").
                         permitAll().anyRequest().authenticated());
         http.userDetailsService(customUserDetailsService);
         return http.build();

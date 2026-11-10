@@ -2,7 +2,6 @@ package com.agata.routinecare.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 
 import java.time.LocalTime;
 
@@ -16,7 +15,6 @@ public class MedicationDTO {
     @Schema(description = "Medication dosage",
             example = "1g")
     @NotNull(message = "Dosage is required")
-    @Positive(message = "Dosage must be greater than zero")
     private String dosage;
 
     @Schema(description = "Medication scheduled time", example = "14:00:00")

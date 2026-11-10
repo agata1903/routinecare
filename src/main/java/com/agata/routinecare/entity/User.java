@@ -22,9 +22,6 @@ public class User {
 
     private String password;
 
-    private Integer failedLoginAttempts = 0;
-
-    private boolean accountLocked;
 
     public User() {
     }
@@ -70,19 +67,5 @@ public class User {
         this.password = password;
     }
 
-    public Integer getFailedLoginAttempts() {
-        return failedLoginAttempts;
-    }
 
-    public void setFailedLoginAttempts(Integer failedLoginAttempts) {
-        this.failedLoginAttempts = failedLoginAttempts;
-    }
-
-    public boolean isAccountLocked() {
-        return accountLocked;
-    }
-
-    public void setAccountLocked(boolean accountLocked) {
-        this.accountLocked = accountLocked;
-    }
 }

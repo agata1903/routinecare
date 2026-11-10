@@ -1,6 +1,7 @@
 package com.agata.routinecare.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -51,4 +52,19 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(404).body(errorResponse);
     }
 
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateKeyException(
+            DuplicateKeyException keyException,
+            HttpServletRequest request) {
+        ErrorResponse errorResponse = new ErrorResponse();
+
+        errorResponse.setTimestamp(LocalDateTime.now());
+        errorResponse.setStatus(409);
+        errorResponse.setError("Conflict");
+
+        errorResponse.setMessage(keyException.getMessage());
+        errorResponse.setPath(request.getRequestURI());
+
+        return ResponseEntity.status(409).body(errorResponse);
+    }
 }

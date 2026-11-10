@@ -7,6 +7,7 @@ import com.agata.routinecare.entity.User;
 import com.agata.routinecare.exception.ResourceNotFoundException;
 import com.agata.routinecare.repository.MedicationRepository;
 import com.agata.routinecare.repository.UserRepository;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,6 +31,10 @@ public class MedicationService {
         medication.setName(request.getName());
         medication.setDosage(request.getDosage());
         medication.setScheduledTime(request.getScheduledTime());
+        if (medicationRepository.existsByUserIdAndNameIgnoreCaseAndDosageIgnoreCaseAndScheduledTime(
+                request.getUserId(), request.getName(), request.getDosage(), request.getScheduledTime())) {
+            throw new DuplicateKeyException("Register already exists!");
+        }
         medication.setUser(user);
 
         return medicationRepository.save(medication);
