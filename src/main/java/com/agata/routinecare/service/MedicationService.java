@@ -23,16 +23,17 @@ public class MedicationService {
         this.userRepository = userRepository;
     }
 
-    public Medication registerMedication(MedicationDTO request) {
-        User user = userRepository.findById(request.getUserId())
-                .orElseThrow(() -> new ResourceNotFoundException("Id not found"));
+    public Medication registerMedication(MedicationDTO request, String authentication) {
+        User user = userRepository.findByEmail(authentication).orElseThrow(() ->
+                new ResourceNotFoundException("User not found"));
 
         Medication medication = new Medication();
         medication.setName(request.getName());
+
         medication.setDosage(request.getDosage());
         medication.setScheduledTime(request.getScheduledTime());
         if (medicationRepository.existsByUserIdAndNameIgnoreCaseAndDosageIgnoreCaseAndScheduledTime(
-                request.getUserId(), request.getName(), request.getDosage(), request.getScheduledTime())) {
+                user.getId(), request.getName(), request.getDosage(), request.getScheduledTime())) {
             throw new DuplicateKeyException("Register already exists!");
         }
         medication.setUser(user);

@@ -7,6 +7,7 @@ import com.agata.routinecare.service.MedicationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,8 +25,8 @@ public class MedicationController {
 
     @Operation(summary = "Register a new medication")
     @PostMapping
-    public Medication registerMedication(@Valid @RequestBody MedicationDTO medicationData) {
-        return medicationService.registerMedication(medicationData);
+    public Medication registerMedication(@Valid @RequestBody MedicationDTO medicationData, Authentication authentication) {
+        return medicationService.registerMedication(medicationData, authentication.getName());
     }
 
     @Operation(summary = "List all medications")

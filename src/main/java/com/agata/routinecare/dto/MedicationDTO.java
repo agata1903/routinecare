@@ -20,16 +20,15 @@ public class MedicationDTO {
     @Schema(description = "Medication scheduled time", example = "14:00:00")
     @NotNull(message = "Scheduled time is required")
     private LocalTime scheduledTime;
-    private Long userId;
+
 
     public MedicationDTO() {
     }
 
-    public MedicationDTO(String name, String dosage, LocalTime scheduledTime, Long userId) {
+    public MedicationDTO(String name, String dosage, LocalTime scheduledTime) {
         this.name = name;
         this.dosage = dosage;
         this.scheduledTime = scheduledTime;
-        this.userId = userId;
     }
 
     public String getName() {
@@ -56,11 +55,4 @@ public class MedicationDTO {
         this.scheduledTime = scheduledTime;
     }
 
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
 }

@@ -4,6 +4,7 @@ import com.agata.routinecare.security.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -34,8 +35,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf ->
                 csrf.disable()).authorizeHttpRequests(auth ->
-                auth.requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/users", "/medications", "/auth/login").
-                        permitAll().anyRequest().authenticated());
+                auth.requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/auth/login").permitAll().
+                        requestMatchers(HttpMethod.POST, "/users").permitAll().anyRequest().authenticated());
         http.userDetailsService(customUserDetailsService);
         http.oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
         return http.build();
